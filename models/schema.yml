@@ -1,0 +1,21 @@
+# The data source: the 7 tables created in Snowflake (database MUSIC_DB, schema PUBLIC)
+sources:
+  - name: music
+    description: "Music data loaded from S3 into Snowflake"
+    database: MUSIC_DB
+    schema: PUBLIC
+    tables:
+      - name: Album
+        description: "Albums with their artist, production year and number of CDs"
+      - name: Artist
+        description: "Artists with birth year and country"
+      - name: Genre
+        description: "Musical genres"
+      - name: MediaType
+        description: "Media types of the tracks"
+      - name: Playlist
+        description: "Playlists"
+      - name: PlaylistTrack
+        description: "Link between playlists and tracks"
+      - name: Track
+        description: "Tracks with genre, composer, duration, size and price"

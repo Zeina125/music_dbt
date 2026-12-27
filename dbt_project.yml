@@ -1,0 +1,33 @@
+
+name: 'music_dbt'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'music_dbt'
+
+# These configurations specify where dbt should look for different types of files
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:      
+  - "target"
+  - "dbt_packages"
+
+
+# Configuring models
+
+# In this example config, we tell dbt to build all models
+models:
+  music_dbt:
+    star:
+      +materialized: table
+      +tags:
+        - star
+    queries:
+      +materialized: view
+      +tags:
+        - queries
